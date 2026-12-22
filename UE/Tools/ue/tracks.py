@@ -1,0 +1,7 @@
+import unreal, json
+EAL = unreal.EditorAssetLibrary; P = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()) + "Saved/"
+W = "/Game/ParagonSunWukong/Characters/Heroes/Wukong/Animations/"; G = "/Game/ParagonGrux/Characters/Heroes/Grux/Animations/"; out = {}
+V = unreal.Vector; T = lambda d, a, b, o: [[float(q) for q in s.split()] for s in unreal.TMImport.track_point(EAL.load_asset(d + a), b, V(*o)).split(";") if s]
+for a in "Primary_Melee_A_Slow Primary_Melee_B_Slow Primary_Melee_C_Slow Primary_Melee_D_Slow Primary_Melee_E_Slow Primary_Melee_Air Q_Slam Q_Flip_Fwd Q_Flip_Bwd RMB_Push RMB_Hit Cast Emote_StaffSpin LevelStart Respawn Recall_GreatSageSkin Emote_MonkeyTaunt RMB_Evade_Start_Loop_CC RMB_Targeting_Start Stun_Start Death Jump_Start".split(): out["W/" + a] = dict(tipA=T(W, a, "weapon_r", (0, -112, 0)), tipB=T(W, a, "weapon_r", (0, 112, 0)), pel=T(W, a, "pelvis", (0, 0, 0)))
+for a in "PrimaryAttack_LA PrimaryAttack_RA PrimaryAttack_LA_Fast PrimaryAttack_RA_Fast PrimaryAttack_LB PrimaryAttack_RB PrimaryAttack_FourStrikes DoublePain Stampede Stampede_Knockup Ultimate_Roar Cast Attack_Melee_Air Jump_Start Jump_Land LevelStart Respawn Emote_Master_BattleCry_T3 Death_A Death_B Stun_Idle SelectScreen_Emote".split(): out["G/" + a] = dict(tipA=T(G, a, "weapon_r", (0, -140, 0)), tipB=T(G, a, "weapon_l", (0, 140, 0)), pel=T(G, a, "pelvis", (0, 0, 0)))
+json.dump(out, open(P + "tracks.json", "w")); print("TM tracks done")

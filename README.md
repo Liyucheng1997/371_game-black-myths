@@ -4,6 +4,10 @@
 
 > 非官方粉丝作品，与 Game Science / 游戏科学无关，不包含任何游戏原版资产。
 
+> **新版（v2，虚幻引擎 5.7）在 [UE/](UE/README.md)**：Nanite 古寺与密林、动捕棍法、完整 Boss 战，Windows 本地运行。下面是 v1 网页版的说明。
+
+![v2 实机画面](UE/docs/hero.jpg)
+
 ## 快速开始
 
 ```bash

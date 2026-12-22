@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.7",
+  "Category": "Games",
+  "Description": "Tianming - a Black Myth inspired boss fight, unofficial fan demo.",
+  "Modules": [ { "Name": "Tianming", "Type": "Runtime", "LoadingPhase": "Default", "AdditionalDependencies": ["Engine"] }, { "Name": "TianmingEd", "Type": "Editor", "LoadingPhase": "Default" } ],
+  "Plugins": [
+    { "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"] },
+    { "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": ["Editor"] },
+    { "Name": "Niagara", "Enabled": true },
+    { "Name": "ProceduralMeshComponent", "Enabled": true },
+    { "Name": "ModelingToolsEditorMode", "Enabled": false },
+    { "Name": "Fab", "Enabled": false },
+    { "Name": "Bridge", "Enabled": false }
+  ],
+  "TargetPlatforms": [ "Windows" ]
+}
